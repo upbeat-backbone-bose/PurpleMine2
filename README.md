@@ -34,7 +34,7 @@ PurpleMine2 ships a complete `stylesheets/application.css` that *replaces* Redmi
 | ------- | ------ | ----- |
 | 3.0 – 3.4.x | Supported | Theme renders as designed. Verified against Redmine 3.4.12.stable. |
 | 4.0 – 4.2.x | Supported | Styles were adapted to Redmine 4.2 in v2.15.0. |
-| 5.0 – 5.1.x | Supported | Adapted to Redmine 5.0 in v2.16.0 and to the Redmine 5.1 calendar in v2.16.2. Verified against Redmine 5.1.12.stable. |
+| 5.0 – 5.1.x | Supported | Adapted to Redmine 5.0 in v2.16.0 and to the Redmine 5.1 calendar in v2.16.2. Verified against Redmine 5.1.12.stable and 5.1.13.stable. |
 | 6.0 – 6.1.x | **Not supported** | Icons are drawn at 300 × 150 px and the references to Redmine core images are broken. Use the [Opale](https://github.com/gagnieray/opale) fork instead. |
 | 7.0.x and later | **Not supported** | Same cause as Redmine 6.x. Verified against Redmine 7.0.3.stable. |
 
