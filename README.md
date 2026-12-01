@@ -3,7 +3,7 @@
 
 # PurpleMine 2
 
-A free Redmine 3.0+ theme written in SCSS.
+A free Redmine 3.0+ theme written in SCSS. See [Compatibility](#compatibility) for the supported Redmine versions.
 
 ![The MIT License](https://img.shields.io/badge/license-MIT-584492.svg) [![JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/) ![Run linters](https://github.com/mrliptontea/PurpleMine2/workflows/Run%20linters/badge.svg) [![Issues](https://img.shields.io/github/issues/mrliptontea/PurpleMine2.svg)](https://github.com/mrliptontea/PurpleMine2/issues)
 
@@ -23,9 +23,29 @@ It's written in [SCSS]. It uses [normalize.css] and benefits from some parts of 
 * Toggling sidebar visibility,
 * Easy to customize via variables.
 
+## Compatibility
+
+PurpleMine2 ships a complete `stylesheets/application.css` that *replaces* Redmine's core stylesheet instead of extending it, so the theme is bound to the markup and the icon system of the Redmine versions it was written for.
+
+| Redmine | Status | Notes |
+| ------- | ------ | ----- |
+| 3.0 – 3.4.x | Supported | Theme renders as designed. Verified against Redmine 3.4.12.stable. |
+| 4.0 – 4.2.x | Supported | Styles were adapted to Redmine 4.2 in v2.15.0. |
+| 5.0 – 5.1.x | Supported | Adapted to Redmine 5.0 in v2.16.0 and to the Redmine 5.1 calendar in v2.16.2. Verified against Redmine 5.1.12.stable. |
+| 6.0 – 6.1.x | **Not supported** | Icons are drawn at 300 × 150 px and the references to Redmine core images are broken. Use the [Opale](https://github.com/gagnieray/opale) fork instead. |
+| 7.0.x and later | **Not supported** | Same cause as Redmine 6.x. Verified against Redmine 7.0.3.stable. |
+
+### Why Redmine 6.x and later are not supported
+
+Redmine 6.0 replaced the icon font and the raster icons with inline SVG sprites: an icon is now `<svg class="s18 icon-svg"><use href="/assets/icons-….svg#icon-…"/></svg>`. The rules that size and color these SVGs (`svg.s12` … `svg.s20`, `svg.icon-svg`) live in Redmine's core `application.css` — and a theme replaces that stylesheet rather than extending it: the layout loads `stylesheet_link_tag 'application'`, which the application helper redirects to the active theme's `stylesheets/application.css`.
+
+PurpleMine2 was written before that change and contains no rule for `svg` elements, so every inline SVG falls back to the default size of a replaced element (300 × 150 px) and shows up as a huge black shape. On top of that, the references the theme makes to Redmine core assets (`../../../images/*.png`, `../../../stylesheets/jquery/images/*.png`) return 404, because Redmine 6 removed `public/images` and `public/stylesheets/jquery`.
+
+Redmine 6 also moved the theme directory: themes are looked up in `Rails.root/themes` and `Rails.root/app/assets/themes` instead of `public/themes`, so the installation step below does not apply to 6.x either.
+
 ## How install it
 
-To install PurpleMine, just download [.zip](https://github.com/mrliptontea/PurpleMine2/archive/master.zip) and unpack it to your Redmine's `public/themes` folder.
+To install PurpleMine, just download [.zip](https://github.com/mrliptontea/PurpleMine2/archive/master.zip) and unpack it to your Redmine's `public/themes` folder (Redmine 3.x – 5.x, see [Compatibility](#compatibility)).
 
 Then go to Redmine > Administration > Settings > Display and select PurpleMine2 from the list and save the changes.
 
