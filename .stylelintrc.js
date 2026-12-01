@@ -6,6 +6,7 @@ module.exports = {
     'stylelint-order',
     'stylelint-scss'
   ],
+  'customSyntax': 'postcss-scss',
   'rules': {
     'at-rule-name-case': 'lower',
     'at-rule-name-space-after': 'always-single-line',

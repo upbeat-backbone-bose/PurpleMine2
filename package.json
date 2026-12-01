@@ -22,39 +22,37 @@
     "watch": "grunt watch",
     "lint:js": "eslint src/javascripts/",
     "lint:sass": "stylelint src/sass/**/*.scss",
-    "lint": "npm run -S lint:js && npm run -S lint:sass"
+    "lint": "npm run --silent lint:js && npm run --silent lint:sass",
+    "prepare": "husky"
   },
   "dependencies": {
-    "@liquid-js/sass-inline-svg": "^2.0.0",
-    "autoprefixer": "^9.8.8",
-    "grunt": "^1.6.1",
+    "@liquid-js/sass-inline-svg": "^3.0.0",
+    "autoprefixer": "^10.7.1",
+    "grunt": "^1.6.3",
     "grunt-contrib-uglify": "^5.2.2",
     "grunt-contrib-watch": "^1.1.0",
-    "grunt-postcss": "^0.9.0",
-    "grunt-sass": "^3.1.0",
+    "postcss": "^8.5.34",
     "sass": "^1.69.5"
   },
   "devDependencies": {
-    "eslint": "^7.32.0",
-    "eslint-config-standard": "^14.1.1",
-    "eslint-plugin-import": "^2.29.0",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^4.3.1",
-    "eslint-plugin-standard": "^4.1.0",
-    "husky": "^4.3.8",
-    "lint-staged": "^10.5.4",
-    "stylelint": "^13.13.1",
-    "stylelint-order": "^4.1.0",
-    "stylelint-scss": "^3.21.0"
+    "eslint": "^8.57.1",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-promise": "^6.6.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "postcss-scss": "^4.0.9",
+    "stylelint": "^14.16.1",
+    "stylelint-order": "^6.0.4",
+    "stylelint-scss": "^4.7.0"
   },
   "browserslist": [
     "last 2 versions",
     "> 1%",
     "not dead"
   ],
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged --relative"
-    }
+  "overrides": {
+    "minimatch": "^3.1.5"
   }
 }

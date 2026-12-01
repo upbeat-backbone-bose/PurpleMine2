@@ -4,15 +4,8 @@ module.exports = function (grunt) {
 
     sass: {
       options: {
-        implementation: require('sass'),
-        sourceMap: false,
-        outputStyle: 'compressed',
-        functions: {
-          'inline-svg($path, $selectors: null)': require('@liquid-js/sass-inline-svg')('./svg', {
-            optimize: true,
-            encodingFormat: 'uri'
-          })
-        }
+        style: 'compressed',
+        sourceMap: false
       },
 
       theme: {
@@ -36,12 +29,6 @@ module.exports = function (grunt) {
     },
 
     postcss: {
-      options: {
-        processors: [
-          require('autoprefixer')()
-        ]
-      },
-
       all: {
         src: [
           'stylesheets/*.css',
@@ -73,8 +60,7 @@ module.exports = function (grunt) {
     }
   })
 
-  grunt.loadNpmTasks('grunt-sass')
-  grunt.loadNpmTasks('grunt-postcss')
+  grunt.loadTasks('tasks')
   grunt.loadNpmTasks('grunt-contrib-watch')
   grunt.loadNpmTasks('grunt-contrib-uglify')
 
