@@ -1,15 +1,18 @@
 > [!TIP]
 > For a maintained Redmine 6.x fork, see [Opale](https://github.com/gagnieray/opale)
 
+> [!NOTE]
+> This repository is a maintained fork of [PurpleMine2](https://github.com/mrliptontea/PurpleMine2) by mrliptontea. Upstream is no longer updated, so releases of this fork are published here, starting with [v2.16.3](https://github.com/upbeat-backbone-bose/PurpleMine2/releases/tag/v2.16.3).
+
 # PurpleMine 2
 
 A free Redmine 3.0+ theme written in SCSS. See [Compatibility](#compatibility) for the supported Redmine versions.
 
-![The MIT License](https://img.shields.io/badge/license-MIT-584492.svg) [![JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/) ![Run linters](https://github.com/mrliptontea/PurpleMine2/workflows/Run%20linters/badge.svg) [![Issues](https://img.shields.io/github/issues/mrliptontea/PurpleMine2.svg)](https://github.com/mrliptontea/PurpleMine2/issues)
+![The MIT License](https://img.shields.io/badge/license-MIT-584492.svg) [![JavaScript Style Guide](https://img.shields.io/badge/code%20style-standard-brightgreen.svg)](http://standardjs.com/) ![Run linters](https://github.com/upbeat-backbone-bose/PurpleMine2/workflows/Run%20linters/badge.svg) [![Issues](https://img.shields.io/github/issues/upbeat-backbone-bose/PurpleMine2.svg)](https://github.com/upbeat-backbone-bose/PurpleMine2/issues)
 
 ---
 
-![Screenshot](https://github.com/mrliptontea/PurpleMine2/raw/master/screenshots/issues.png)
+![Screenshot](https://github.com/upbeat-backbone-bose/PurpleMine2/raw/master/screenshots/issues.png)
 
 It's written in [SCSS]. It uses [normalize.css] and benefits from some parts of [Bootstrap][bootstrap-sass] like mixins, structure, and stuff.
 
@@ -45,7 +48,7 @@ Redmine 6 also moved the theme directory: themes are looked up in `Rails.root/th
 
 ## How install it
 
-To install PurpleMine, just download [.zip](https://github.com/mrliptontea/PurpleMine2/archive/master.zip) and unpack it to your Redmine's `public/themes` folder (Redmine 3.x – 5.x, see [Compatibility](#compatibility)).
+To install PurpleMine, just download [.zip](https://github.com/upbeat-backbone-bose/PurpleMine2/archive/refs/tags/v2.16.3.zip) and unpack it to your Redmine's `public/themes` folder (Redmine 3.x – 5.x, see [Compatibility](#compatibility)).
 
 Then go to Redmine > Administration > Settings > Display and select PurpleMine2 from the list and save the changes.
 

@@ -1,3 +1,12 @@
+v2.16.3 (2026-12-01):
+
+* This is a maintained fork of the original PurpleMine2, which is no longer updated upstream.
+* Modernized the build toolchain: sass-inline-svg 3, autoprefixer 10, postcss 8, eslint 8 with standard 17, stylelint 14 with stylelint-order 6 and stylelint-scss 4, husky 9 and lint-staged 16. All known npm advisories are cleared.
+* Replaced the grunt-sass and grunt-postcss plugins with local grunt tasks that use the modern Sass and PostCSS APIs.
+* Rebuilt stylesheets and plugin CSS: autoprefixer no longer emits the -ms-user-select and -ms-input-placeholder rules, and the inlined SVG icons are re-serialized by svgo 3.
+* Modernized CI: explicit workflow permissions, actions v4, Node 20 and 22, and a Dependabot configuration for npm and GitHub Actions.
+* Documented the supported Redmine versions and why Redmine 6.x and later are not supported.
+
 v2.16.2 (2023-11-20):
 
 * Fixed #268 calendar display with Redmine 5.1
@@ -284,7 +293,7 @@ v1.4.0 (2015-04-10):
 * Fixed #2: Make sure that `.sort` with Font Awesome icons won't have background image
 * Fixed attachments div's layout for wiki pages
 
-For more details, see [release v1.4.0](https://github.com/mrliptontea/PurpleMine2/releases/tag/v1.4.0)
+For more details, see the [source archive of v1.4.0](https://github.com/upbeat-backbone-bose/PurpleMine2/archive/refs/tags/v1.4.0.zip)
 
 v1.3.0 (2015-04-01):
 
