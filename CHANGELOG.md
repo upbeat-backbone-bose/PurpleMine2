@@ -1,3 +1,8 @@
+v2.16.4 (unreleased):
+
+* Fixed the sidebar toggle button being shown on mobile screens: Redmine relocates the sidebar into the flyout menu there, so the button could not collapse anything and only added a stray control to the header.
+* The "s" keyboard shortcut for toggling the sidebar now listens for keydown instead of replacing window.onkeydown, so it no longer overrides handlers installed by other scripts.
+
 v2.16.3 (2026-12-01):
 
 * This is a maintained fork of the original PurpleMine2, which is no longer updated upstream.
