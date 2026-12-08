@@ -44,6 +44,15 @@ PurpleMine.SidebarToggler = (function () {
     this._ = translations[this.lang]
 
     handleSidebar()
+    bindKeyHandler()
+    bindResizeHandler()
+  }
+
+  // Redmine shows the flyout menu toggle only on narrow screens, so its
+  // visibility tells us whether the sidebar has been relocated into the
+  // flyout menu (see Redmine's responsive.js).
+  function isMobile () {
+    return $('.js-flyout-menu-toggle-button').is(':visible')
   }
 
   function handleSidebar () {
@@ -53,23 +62,50 @@ PurpleMine.SidebarToggler = (function () {
     }
 
     if (
-      instance.$sidebar.length > 0 &&
-      instance.$main.hasClass('nosidebar') === false
+      instance.$sidebar.length === 0 ||
+      instance.$main.hasClass('nosidebar')
     ) {
-      buildButton()
-      bindKeyHandler()
+      removeButton()
 
-      if (instance.sidebarVisible === false) {
-        instance.hideSidebar(true)
-      }
+      return
     }
+
+    if (isMobile()) {
+      // On mobile the sidebar content is moved into the flyout menu, so there
+      // is nothing left for the toggler to collapse.
+      removeButton()
+
+      return
+    }
+
+    buildButton()
+
+    if (instance.sidebarVisible === false) {
+      instance.hideSidebar(true)
+    }
+  }
+
+  function bindResizeHandler () {
+    var mobile = isMobile()
+
+    $(window).resize(function () {
+      var current = isMobile()
+
+      if (current === mobile) {
+        return
+      }
+
+      mobile = current
+      handleSidebar()
+    })
   }
 
   function bindKeyHandler () {
     var body = document.getElementsByTagName('body')[0]
 
-    window.onkeydown = function (event) {
+    window.addEventListener('keydown', function (event) {
       if (
+        instance.$toggler &&
         body === event.target &&
         event.keyCode === 83 && // "s"
         event.ctrlKey === false &&
@@ -78,11 +114,16 @@ PurpleMine.SidebarToggler = (function () {
       ) {
         instance.toggleSidebar()
       }
-    }
+    })
   }
 
   function buildButton () {
+    if (instance.$toggler) {
+      return
+    }
+
     var togglerClass = 'sidebar-toggler'
+
     var togglerHtml = '<a href="javascript:;" class="' +
       togglerClass +
       '" title="' +
@@ -92,6 +133,13 @@ PurpleMine.SidebarToggler = (function () {
 
     instance.$header.append(instance.$toggler)
     instance.$toggler.on('click', instance.toggleSidebar)
+  }
+
+  function removeButton () {
+    if (instance.$toggler) {
+      instance.$toggler.remove()
+      instance.$toggler = null
+    }
   }
 
   SidebarToggler.prototype.toggleSidebar = function () {
@@ -112,7 +160,9 @@ PurpleMine.SidebarToggler = (function () {
       }, 500)
     }
 
-    this.$toggler.addClass('sidebar-hidden')
+    if (this.$toggler) {
+      this.$toggler.addClass('sidebar-hidden')
+    }
     this.sidebarVisible = false
 
     if (window.localStorage) {
@@ -128,7 +178,9 @@ PurpleMine.SidebarToggler = (function () {
       instance.$sidebar.removeClass('sidebar-hiding')
     }, 50)
 
-    this.$toggler.removeClass('sidebar-hidden')
+    if (instance.$toggler) {
+      instance.$toggler.removeClass('sidebar-hidden')
+    }
     this.sidebarVisible = true
 
     if (window.localStorage) {
