@@ -2,7 +2,7 @@
 > For a maintained Redmine 6.x fork, see [Opale](https://github.com/gagnieray/opale)
 
 > [!NOTE]
-> This repository is a maintained fork of [PurpleMine2](https://github.com/mrliptontea/PurpleMine2) by mrliptontea. Upstream is no longer updated, so releases of this fork are published here, starting with [v2.16.3](https://github.com/upbeat-backbone-bose/PurpleMine2/releases/tag/v2.16.3).
+> This repository is a maintained fork of [PurpleMine2](https://github.com/mrliptontea/PurpleMine2) by mrliptontea. Upstream is no longer updated, so releases of this fork are published here, starting with [v2.16.3](https://github.com/upbeat-backbone-bose/PurpleMine2/releases/tag/v2.16.3). The latest release is [v2.16.4](https://github.com/upbeat-backbone-bose/PurpleMine2/releases/tag/v2.16.4).
 
 # PurpleMine 2
 
@@ -48,7 +48,7 @@ Redmine 6 also moved the theme directory: themes are looked up in `Rails.root/th
 
 ## How install it
 
-To install PurpleMine, just download [.zip](https://github.com/upbeat-backbone-bose/PurpleMine2/archive/refs/tags/v2.16.3.zip) and unpack it to your Redmine's `public/themes` folder (Redmine 3.x – 5.x, see [Compatibility](#compatibility)).
+To install PurpleMine, just download [.zip](https://github.com/upbeat-backbone-bose/PurpleMine2/archive/refs/tags/v2.16.4.zip) and unpack it to your Redmine's `public/themes` folder (Redmine 3.x – 5.x, see [Compatibility](#compatibility)).
 
 Then go to Redmine > Administration > Settings > Display and select PurpleMine2 from the list and save the changes.
 
