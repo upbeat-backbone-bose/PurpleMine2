@@ -1,3 +1,7 @@
+v2.16.5 (2026-12-08):
+
+* Updated the build dependencies: websocket-driver 0.8.3 closes a high severity denial of service advisory in the file watcher used by "npm run watch"; glob and flat-cache were refreshed as well.
+
 v2.16.4 (2026-12-08):
 
 * Fixed the sidebar toggle button being shown on mobile screens: Redmine relocates the sidebar into the flyout menu there, so the button could not collapse anything and only added a stray control to the header.
