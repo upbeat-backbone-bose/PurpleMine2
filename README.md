@@ -78,6 +78,20 @@ The path `src/sass/_custom-variables.scss` is added to `.gitignore` so it should
 
 If you need to customize styles for [Redmine Backlogs][redmine_backlogs] remember to include your `_custom-variables.scss` in `src/sass/plugins/redmine_backlogs/_common.scss`.
 
+## Security
+
+PurpleMine2 ships CSS, JavaScript, fonts and images: it contains no npm packages and no server side code, so the advisories npm reports for this repository's build dependencies never reach a Redmine instance that runs the theme.
+
+`npm audit` currently reports 12 moderate severity advisories. They all originate from a single moderate advisory in `glob` ([GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), "absolute ignore pattern silently bypassed when root/cwd path contains braces"), which npm propagates up the dependency chain to `eslint`, `eslint-config-standard`, `stylelint`, `stylelint-scss`, `grunt`, `grunt-contrib-watch` and their helpers.
+
+We keep these findings open on purpose:
+
+* The affected code runs only in the build and lint toolchain — `grunt css`, `grunt js` and the `npm run watch` file watcher. None of it is part of the released theme.
+* `glob`'s patched release is 14.0.6, but `grunt`, `globule` and `rimraf` pin `glob` to the 7.x line, and the build tasks rely on that API. Overriding it to a patched major release is not an option.
+* The other way out — eslint 10 with a matching `eslint-config-standard`, or stylelint 18 with `stylelint-scss` 7 and `stylelint-order` 9 — are major migrations that conflict with the deliberate pins of this repository: eslint 8 with standard 17 keeps the rule set that fits the ES5 target of the theme.
+
+The only high severity advisory in the toolchain, websocket-driver in the file watcher, was fixed in v2.16.5. We revisit the remaining findings when the lint toolchain is migrated. Note that GitHub's Dependabot alert list sometimes keeps already fixed advisories in its open count; `npm audit --registry=https://registry.npmjs.org` is the authoritative view for this repository.
+
 ## Changelog
 
 [Changelog](./CHANGELOG.md).
